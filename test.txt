@@ -1,0 +1,24 @@
+RKTEST Lauf 1: App lebt noch
+RKTEST Lauf 2: App lebt noch
+2026-12-29 14:25:21.173 RosinKarte[7006:29120] RKTEST neue Fassung geladen: 2612291430
+2026-12-29 14:25:32.828 RosinKarte[7006:29120] RKTEST Fassung 2612291429, eingebaut: ja
+2026-12-29 14:25:38.225 RosinKarte[7006:29120] RKTEST Rahmen erlaubt: www.google.com
+2026-12-29 14:25:38.765 RosinKarte[7006:29120] RKTEST Rahmen erlaubt: www.google.com
+2026-12-29 14:25:40.708 RosinKarte[7006:29120] RKTEST OK 172 Lokale | OK Karte gezeichnet | OK Raetsel statt Status | OK Status nach Tipp | OK Standort: Am nächsten: Trattoria Nonna Concetta, 400 m | OK Kopieren | OK Raetsel-Seite
+2026-12-29 14:25:43.763 RosinKarte[7006:29120] RKTEST OK Vorschaubild der Folge
+2026-12-29 14:25:43.768 RosinKarte[7006:29120] RKTEST Link nach draussen: https://www.youtube.com/watch?v=lQRR1e0pC4A
+2026-12-29 14:25:44.845 RosinKarte[7006:29120] RKTEST Rahmen erlaubt: www.google.com
+2026-12-29 14:25:44.862 RosinKarte[7006:29120] RKTEST Rahmen erlaubt: www.google.com
+2026-12-29 14:25:45.841 RosinKarte[7006:29120] RKTEST Link nach draussen: https://www.google.com/maps/search/?api=1&query=Rossini%2C%20Chemnitzer%20Stra%C3%9Fe%2098%2C%2044139%20Dortmund
+2026-12-29 14:25:47.123 RosinKarte[7006:29120] RKTEST Rahmen erlaubt: leer
+2026-12-29 14:27:33.936 RosinKarte[9749:36596] RKTEST Fassung 2612291430, eingebaut: nein
+2026-12-29 14:27:34.626 RosinKarte[9749:36596] RKTEST Rahmen erlaubt: www.google.com
+2026-12-29 14:27:34.702 RosinKarte[9749:36596] RKTEST Rahmen erlaubt: www.google.com
+2026-12-29 14:27:36.260 RosinKarte[9749:36596] RKTEST Rahmen erlaubt: leer
+2026-12-29 14:27:57.132 RosinKarte[9749:36596] RKTEST OK 172 Lokale | OK Karte gezeichnet | OK Tipp nach Neustart noch da | OK Status nach Tipp | OK Standort: Am nächsten: Trattoria Nonna Concetta, 400 m | OK Kopieren | OK Raetsel-Seite
+2026-12-29 14:28:00.171 RosinKarte[9749:36596] RKTEST OK Vorschaubild der Folge
+2026-12-29 14:28:00.254 RosinKarte[9749:36596] RKTEST Link nach draussen: https://www.youtube.com/watch?v=lQRR1e0pC4A
+2026-12-29 14:28:02.343 RosinKarte[9749:36596] RKTEST Link nach draussen: https://www.google.com/maps/search/?api=1&query=Rossini%2C%20Chemnitzer%20Stra%C3%9Fe%2098%2C%2044139%20Dortmund
+2026-12-29 14:28:04.398 RosinKarte[9749:36596] RKTEST Rahmen erlaubt: www.google.com
+2026-12-29 14:28:04.421 RosinKarte[9749:36596] RKTEST Rahmen erlaubt: www.google.com
+2026-12-29 14:28:05.113 RosinKarte[9749:36596] RKTEST Rahmen erlaubt: leer
