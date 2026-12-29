@@ -18,7 +18,7 @@ jobs:
       matrix:
         mac: [macos-26, macos-26-intel]
     runs-on: ${{ matrix.mac }}
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Projekt erzeugen
@@ -42,9 +42,11 @@ jobs:
           zip -qry Rosin-Karte.ipa Payload
       - name: Im Simulator testen
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 28   # auf Intel-Macs startet der Simulator sehr langsam
         run: |
           cd ios
+          merke() { echo "Test $(date +%T) $*" >> schritte.log; }
+          merke "Testfassung bauen"
           xcodebuild -project RosinKarte.xcodeproj -scheme RosinKarte -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build build > sim.log 2>&1 || { grep -E "error:" sim.log | sort -u | head; exit 1; }
           # Schein-Webseite mit einer „neueren“ Fassung für den Update-Test
@@ -52,30 +54,36 @@ jobs:
           (cd neu && python3 -m http.server 8850 > /dev/null 2>&1 &)
           ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if 'iPhone' in x['name']][-1])")
           APP=de.rosinkarte.app
+          merke "Simulator starten"
           xcrun simctl boot "$ID"
           xcrun simctl bootstatus "$ID" -b
+          merke "App installieren"
           xcrun simctl install "$ID" build/Build/Products/Debug-iphonesimulator/RosinKarte.app
           xcrun simctl privacy "$ID" grant location "$APP"
           xcrun simctl location "$ID" set 51.51,7.46
           for lauf in 1 2; do   # 1 = eingebaute Fassung, 2 = nach dem Update
+            merke "Lauf $lauf"
             xcrun simctl launch --stdout="$PWD/app$lauf.log" --stderr="$PWD/fehler$lauf.log" "$ID" "$APP" -probelauf YES -quelle http://localhost:8850/
             sleep 14; xcrun simctl io "$ID" screenshot "foto$lauf-start.png"
             sleep 45; xcrun simctl io "$ID" screenshot "foto$lauf-ende.png"
             xcrun simctl spawn "$ID" launchctl list | grep -q rosinkarte && echo "RKTEST Lauf $lauf: App lebt noch" >> "app$lauf.log"
             xcrun simctl terminate "$ID" "$APP" || true
           done
+          merke "fertig"
           grep -h RKTEST app?.log fehler?.log || true
       - name: Ergebnis in den Zweig „ergebnis“ legen
         if: always()
         run: |
           mkdir -p ergebnis
-          if [ "${{ job.status }}" != success ] && curl -s "https://raw.githubusercontent.com/${{ github.repository }}/ergebnis/status.txt?$RANDOM" | grep -q "${{ github.sha }} success"; then
+          # Ein Ergebnis ohne fertigen Test ersetzt nie das gute vom anderen Mac
+          if { [ "${{ job.status }}" != success ] || ! grep -qs "RKTEST OK" ios/fehler?.log; } && curl -s "https://raw.githubusercontent.com/${{ github.repository }}/ergebnis/status.txt?$RANDOM" | grep -q "${{ github.sha }} success"; then
             echo "Der andere Mac hat schon eine gute App abgelegt"; exit 0
           fi
           echo "${{ github.sha }} ${{ job.status }} ${{ matrix.mac }}" > ergebnis/status.txt
           cd ios
           cat bau.log sim.log 2>/dev/null | grep -E "error:|warning: |BUILD" | sort -u | head -150 > ../ergebnis/meldungen.txt || true
-          grep -h RKTEST app?.log fehler?.log > ../ergebnis/test.txt 2>/dev/null || true
+          cat schritte.log >> ../ergebnis/meldungen.txt 2>/dev/null || true
+          grep -h RKTEST app?.log fehler?.log > ../ergebnis/test.txt 2>/dev/null || echo "Kein Testergebnis, der Simulator wurde nicht fertig" > ../ergebnis/test.txt
           for f in Rosin-Karte.ipa foto*.png; do if [ -f "$f" ]; then cp "$f" ../ergebnis/; fi; done
           cd ../ergebnis
           git init -q -b ergebnis
