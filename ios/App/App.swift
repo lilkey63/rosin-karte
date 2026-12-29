@@ -141,8 +141,12 @@ final class KartenBild: UIViewController, WKNavigationDelegate, WKUIDelegate, WK
             #endif
             return decisionHandler(darf ? .allow : .cancel)
         }
-        if aktion.navigationType == .linkActivated, aktion.targetFrame != nil { oeffne(url) }
-        decisionHandler(aktion.targetFrame == nil ? .allow : .cancel)   // target=_blank geht weiter an createWebViewWith
+        // Links der Karte gleich draußen öffnen. Der Umweg über ein neues Fenster kann an der Fenstersperre von WebKit scheitern
+        if aktion.navigationType == .linkActivated, aktion.targetFrame != nil || aktion.sourceFrame.isMainFrame {
+            oeffne(url)
+            return decisionHandler(.cancel)
+        }
+        decisionHandler(aktion.targetFrame == nil ? .allow : .cancel)   // Links aus dem Straßenbild gehen weiter an createWebViewWith
     }
 
     func webView(_ webView: WKWebView, createWebViewWith c: WKWebViewConfiguration, for aktion: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {

@@ -5,6 +5,7 @@ final class Standort: NSObject, CLLocationManagerDelegate {
     typealias Antwort = (CLLocation?, Int) -> Void   // Fehler wie im Browser: 1 verboten, 2 nicht gefunden
     private let manager = CLLocationManager()
     private var wartende: [Antwort] = []
+    private var versuch = 0
 
     override init() {
         super.init()
@@ -21,8 +22,19 @@ final class Standort: NSObject, CLLocationManagerDelegate {
         guard !wartende.isEmpty else { return }
         switch manager.authorizationStatus {
         case .notDetermined: manager.requestWhenInUseAuthorization()
-        case .authorizedWhenInUse, .authorizedAlways: manager.requestLocation()
+        case .authorizedWhenInUse, .authorizedAlways: suche()
         default: melde(nil, 1)
+        }
+    }
+
+    private func suche() {
+        versuch += 1
+        let dieser = versuch
+        manager.requestLocation()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 12) { [weak self] in   // ohne Antwort hinge der Knopf sonst für immer
+            guard let self, self.versuch == dieser, !self.wartende.isEmpty else { return }
+            self.manager.stopUpdatingLocation()
+            self.melde(nil, 2)
         }
     }
 

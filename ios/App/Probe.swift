@@ -23,7 +23,7 @@ enum Probe {
             if (!sprung) { ok('Raetsel statt Status', !!$('.tipp-platz')); [...document.querySelectorAll('.tipp-platz button')].find(b => /Ist zu/.test(b.innerText)).click(); await w(3000); }
             else ok('Tipp nach Neustart noch da', true);
             ok('Status nach Tipp', /Geschlossen/.test($('.status')?.innerText));
-            $('#standort').click(); await w(5000);
+            $('#standort').click(); for (let i = 0; i < 32 && /^Suche/.test($('#meldung').textContent); i++) await w(500);
             ok('Standort: ' + $('#meldung').textContent, /am nächsten/i.test($('#meldung').textContent));   // ausgeblendet liefert innerText nichts
             await navigator.clipboard.writeText('Rosin'); ok('Kopieren', true);
             $('[data-ziel=raetsel]').click(); await w(500); ok('Raetsel-Seite', /Überlebt oder zu/.test($('#raetsel').innerText));
