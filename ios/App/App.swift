@@ -135,7 +135,11 @@ final class KartenBild: UIViewController, WKNavigationDelegate, WKUIDelegate, WK
         // Eingebettetes Straßenbild und Video dürfen in ihrem Rahmen laden, aber nie die ganze App ersetzen
         if let rahmen = aktion.targetFrame, !rahmen.isMainFrame {
             let erlaubt = ["www.google.com", "maps.google.com", "www.youtube-nocookie.com", "www.youtube.com"]
-            return decisionHandler(url?.scheme == "about" || (url?.scheme == "https" && erlaubt.contains(url?.host ?? "")) ? .allow : .cancel)
+            let darf = url?.scheme == "about" || (url?.scheme == "https" && erlaubt.contains(url?.host ?? ""))
+            #if DEBUG
+            if Probe.an { NSLog("RKTEST Rahmen %@: %@", darf ? "erlaubt" : "gesperrt", url?.host ?? "leer") }
+            #endif
+            return decisionHandler(darf ? .allow : .cancel)
         }
         if aktion.navigationType == .linkActivated, aktion.targetFrame != nil { oeffne(url) }
         decisionHandler(aktion.targetFrame == nil ? .allow : .cancel)   // target=_blank geht weiter an createWebViewWith

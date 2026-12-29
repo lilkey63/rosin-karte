@@ -98,7 +98,7 @@ final class Fassung {
             try fm.moveItem(at: halb, to: fertig)
             merker.set(neu.version, forKey: "neueFassung")
             merker.set(0, forKey: "probe")
-            NSLog("RKTEST neue Fassung geladen: %d", neu.version)
+            NSLog("RKTEST neue Fassung geladen: %@", String(neu.version))
         } catch {
             NSLog("RKTEST Update nicht geholt: %@", error.localizedDescription)
         }

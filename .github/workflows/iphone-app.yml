@@ -59,8 +59,8 @@ jobs:
           xcrun simctl location "$ID" set 51.51,7.46
           for lauf in 1 2; do   # 1 = eingebaute Fassung, 2 = nach dem Update
             xcrun simctl launch --stdout="$PWD/app$lauf.log" --stderr="$PWD/fehler$lauf.log" "$ID" "$APP" -probelauf YES -quelle http://localhost:8850/
-            sleep 9; xcrun simctl io "$ID" screenshot "foto$lauf-start.png"
-            sleep 36; xcrun simctl io "$ID" screenshot "foto$lauf-ende.png"
+            sleep 14; xcrun simctl io "$ID" screenshot "foto$lauf-start.png"
+            sleep 45; xcrun simctl io "$ID" screenshot "foto$lauf-ende.png"
             xcrun simctl spawn "$ID" launchctl list | grep -q rosinkarte && echo "RKTEST Lauf $lauf: App lebt noch" >> "app$lauf.log"
             xcrun simctl terminate "$ID" "$APP" || true
           done
