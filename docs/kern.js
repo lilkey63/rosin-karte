@@ -7,7 +7,7 @@ export const STATUS = {
   raetsel: {name: 'Erst raten',      farbe: '#1a73e8', hell: '#e8f0fe'},
 };
 // Ein Ort: {id,name,neuerName,status,geprueft,zuSeit,ort,region,adresse,plz,lat,lng,ungefaehr,kueche,
-//           staffel,folge,datum,url,test1,test2,testMax,testHinweis,zweitStatus,auch?}  (auch: zweite Namen, z. B. aus der Sendung)
+//           staffel,folge,datum,url,test1,test2,testMax,testHinweis,zweitStatus,auch?,video?}  (auch: zweite Namen, video: {yt:[…],min} oder {joyn})
 export const daten = {stand: '', quelle: '', lizenz: '', orte: [], nachId: new Map()};
 export async function laden() {
   const r = await fetch('data/restaurants.json');
@@ -79,7 +79,10 @@ export const zahl = (n, stellen = 0) => n.toLocaleString('de-DE', {maximumFracti
 export const km = (a, b) => { const r = Math.PI / 180, h = Math.sin((b.lat - a.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lng - a.lng) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
 export const kmText = d => d < 1 ? `${Math.round(d * 100) * 10} m` : `${zahl(d, d < 10 ? 1 : 0)} km`;
 export const adresse = o => [o.adresse, [o.plz, o.ort].filter(Boolean).join(' ')].filter(Boolean).join(', ');
-export const heutigerName = o => (o.status === 'closed' ? '' : o.neuerName) || o.name;
+// Im Rätsel immer nur EIN Name: Wer „Beef Factory“ sucht, sieht genau diesen. Zwei Namen würden den neuen Betreiber verraten.
+export const gesucht = {name: null};
+export const anzeigeName = o => (sichtbar(o) === 'raetsel' && gesucht.name?.(o)) || o.name;
+export const heutigerName = o => sichtbar(o) === 'raetsel' ? anzeigeName(o) : (o.status === 'closed' ? '' : o.neuerName) || o.name;
 // Status, den man gerade sehen darf: im Rätsel-Modus 'raetsel', solange nicht getippt wurde
 export const sichtbar = o => zustand.modus !== 'offen' && !zustand.tipps[o.id] && o.status !== 'unknown' ? 'raetsel' : o.status;
 export const laeuft = o => o.status === 'open' || o.status === 'renamed';

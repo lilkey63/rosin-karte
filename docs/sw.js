@@ -8,7 +8,7 @@ const WARTEZEIT = 2500;                       // so lange aufs Netz warten, dann
 const KARTE = 'https://tiles.openfreemap.org';
 const DATEIEN = [
   './', 'index.html', 'basis.css', 'style.css', 'raetsel.css', 'meine.css',
-  'app.js', 'karte.js', 'kern.js', 'raetsel.js', 'meine.js', 'statistik.js', 'route.js',
+  'app.js', 'karte.js', 'medien.js', 'kern.js', 'raetsel.js', 'meine.js', 'statistik.js', 'route.js',
   'lib/maplibre-gl.js', 'lib/maplibre-gl.css', 'data/restaurants.json', 'manifest.webmanifest',
   'icons/symbol-180.png', 'icons/symbol-192.png', 'icons/symbol-512.png', 'icons/symbol-maskable-512.png', 'icons/favicon-32.png', 'icons/symbol.svg',
 ];

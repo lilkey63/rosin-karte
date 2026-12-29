@@ -87,7 +87,7 @@ export async function starteKarte(ziel, {beiOrt, beiLeer}) {
   return karte;
 }
 const RANG = {closed: 1, unknown: 1, raetsel: 2, renamed: 3, open: 4};
-const merkmal = o => { const s = sichtbar(o); return {type: 'Feature', geometry: {type: 'Point', coordinates: [o.lng, o.lat]}, properties: {id: o.id, status: s, farbe: STATUS[s].farbe, pin: STATUS[s].pin || STATUS[s].farbe, rang: RANG[s], name: s === 'raetsel' ? o.name : heutigerName(o)}}; };
+const merkmal = o => { const s = sichtbar(o); return {type: 'Feature', geometry: {type: 'Point', coordinates: [o.lng, o.lat]}, properties: {id: o.id, status: s, farbe: STATUS[s].farbe, pin: STATUS[s].pin || STATUS[s].farbe, rang: RANG[s], name: heutigerName(o)}}; };
 export function zeichne(orte) { puffer = orte; if (bereit) karte.getSource('orte').setData({type: 'FeatureCollection', features: orte.map(merkmal)}); }
 export function waehle(id) { gewaehlt = id; if (bereit) { const o = daten.nachId.get(id); karte.getSource('wahl').setData({type: 'FeatureCollection', features: o ? [merkmal(o)] : []}); } }
 export function zeichneRoute() {

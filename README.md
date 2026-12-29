@@ -23,3 +23,5 @@ Eigene Haken, Noten und Rätsel-Ergebnisse bleiben nur im Browser auf dem jeweil
 ## iPhone-App
 
 In `ios/` liegt eine kleine App, die dieselbe Karte eingebaut hat und neue Fassungen von der Webseite holt. Ein Online-Mac baut sie (`.github/workflows/iphone-app.yml`), die nicht unterschriebene IPA liegt danach im Zweig `ergebnis`.
+
+Zusatzlisten: `werkzeug/weitere-namen.json` (zweite Namen der Lokale) und `werkzeug/folgen.json` (Folgen vom offiziellen YouTube-Kanal), beide fließen über `daten-holen.mjs` in die Daten.
