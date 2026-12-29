@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs><clipPath id="k"><rect width="512" height="512" rx="112"/></clipPath></defs>
+  <g clip-path="url(#k)">
+    <rect width="512" height="512" fill="#e8f0e4"/>
+    <path d="M-20 372C90 330 150 420 262 396S430 300 540 330V540H-20Z" fill="#aad3f2"/>
+    <path d="M-20 150 540 40" stroke="#fff" stroke-width="40"/>
+    <path d="M96-20 190 540" stroke="#fff" stroke-width="30"/>
+    <path d="M540 236 330 300 380 540" stroke="#fbd277" stroke-width="34" fill="none"/>
+    <ellipse cx="256" cy="446" rx="62" ry="17" fill="#202124" opacity=".22"/>
+    <path d="M256 448C232 372 108 316 108 202a148 148 0 0 1 296 0C404 316 280 372 256 448Z" fill="#d93025"/>
+    <circle cx="256" cy="202" r="112" fill="#fff"/>
+    <g fill="#202124">
+      <circle cx="256" cy="140" r="13"/>
+      <path d="M180 228a76 76 0 0 1 152 0Z"/>
+      <rect x="164" y="238" width="184" height="18" rx="9"/>
+    </g>
+    <path d="M204 212a54 54 0 0 1 34-36" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

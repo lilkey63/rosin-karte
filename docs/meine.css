@@ -1,0 +1,53 @@
+/* Meine Liste, Roadtrip (m-…) und Statistik (st-…). Farben und Knöpfe kommen aus basis.css. */
+.m-klein{font-size:14px;line-height:1.4}.m-name{font-weight:600;overflow-wrap:anywhere}.m-symbol{flex:none;display:inline-flex}
+.m-knoepfe{display:flex;flex-wrap:wrap;gap:8px}.m-knoepfe>.knopf{flex:1 1 auto}
+.knopf[aria-pressed=true]{background:var(--blauhell);color:#174ea6;box-shadow:none}
+.knopf.m-rot{background:var(--rot);color:#fff}
+.m-frage{font-weight:600}.m-fragezeile{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;border-radius:12px;background:var(--rothell)}
+.m-feld{display:block;width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--linie);border-radius:10px;background:#fff;font-size:16px;line-height:1.45}
+textarea.m-feld{resize:vertical}.m-code{font:13px/1.4 ui-monospace,Consolas,monospace;font-size:16px}
+/* Info-Blatt */
+.m-karte,.m-besuch{display:grid;gap:12px}
+.m-sternzeile{display:flex;margin-left:-8px}.m-stern{width:48px;height:48px;display:grid;place-items:center;color:var(--leise);border-radius:50%}.m-stern svg{width:30px;height:30px}.m-stern.an{color:#e59700}
+.m-tag{display:flex;align-items:center;gap:12px}.m-tag .leise{flex:none}.m-tag .m-feld{width:auto;flex:0 1 180px}
+/* Listen */
+.m-bereich{margin-top:28px}.m-bereich h2{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.m-zahl{min-width:26px;padding:2px 8px;border-radius:13px;background:var(--flaeche);color:var(--leise);font-size:14px;text-align:center}
+.m-liste{list-style:none;margin:0 -16px;padding:0}.m-liste li+li{border-top:1px solid var(--linie)}
+.m-ort{display:grid;gap:3px;width:100%;min-height:64px;padding:12px 16px;text-align:start}.m-ort:active{background:var(--flaeche)}
+.m-ortkopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}
+.m-ministerne{display:flex;color:#bdc1c6}.m-ministerne .an{color:#e59700}.m-ministerne svg{width:18px;height:18px}
+.m-zitat{white-space:pre-line;overflow-wrap:anywhere;font-size:15px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.m-leer{padding:16px;border-radius:12px;background:var(--flaeche)}
+.m-sicherung{padding-top:24px;border-top:1px solid var(--linie)}.m-sicherung>*+*{margin-top:12px}
+.m-sicherung details>*+*{margin-top:12px}.m-antwort>*+*{margin-top:12px}.m-fehler{color:#b3261e}
+.m-sicherung summary,.st-tabelle summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--blau);font-weight:600;font-size:15px}
+/* Roadtrip-Leiste: Platz auf der Karte bestimmt app.js */
+.m-routeknopf{white-space:nowrap}
+.m-routeleiste{display:flex;flex-direction:column;width:100%;max-width:480px;max-height:min(62vh,560px);border-radius:var(--rund);background:#fff;box-shadow:var(--schatten);overflow:hidden}
+.m-routekopf{flex:none;display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 14px;text-align:start}.m-routekopf>.m-symbol:first-child{color:var(--blau)}
+.m-routetitel{flex:1}.m-routekopf>.m-symbol:last-child{transition:transform .2s}.auf>.m-routekopf>.m-symbol:last-child{transform:rotate(180deg)}
+.m-routeinnen{overflow-y:auto;overscroll-behavior:contain;border-top:1px solid var(--linie);padding:4px 14px 8px}
+.m-stopps{list-style:none;margin:0;padding:0}.m-stopps li{display:flex;align-items:center}.m-stopps li+li{border-top:1px solid var(--linie)}
+.m-stopp{flex:1;display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 0;text-align:start}.m-stopptext{display:grid}
+.m-nummer{flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:var(--blau);color:#fff;font-size:14px;font-weight:600}
+.m-rund{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--leise)}.m-rund:disabled{opacity:.25;cursor:default}
+.m-routewerkzeug{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0}.m-routewerkzeug .knopf{padding-inline:14px}
+.m-haken{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink)}.m-haken input{width:20px;height:20px;accent-color:var(--blau);flex:none}
+.m-routelinks{flex:none;display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 14px;max-height:170px;overflow-y:auto}.auf>.m-routelinks{padding-top:10px;border-top:1px solid var(--linie)}.m-routelinks .knopf{flex:1 1 140px}
+@media(hover:hover){.m-ort:hover,.m-routekopf:hover,.m-rund:not(:disabled):hover,.m-stern:hover{background:var(--flaeche)}}
+/* Statistik. Grün = offen, Gelb = neuer Betreiber, Grau = zu (als ruhiger Rest, damit das Überleben auffällt) */
+#statistik{--offen:#188038;--neu:#e59700;--zu:#c4c7cb}
+#statistik .offen{background:var(--offen)}#statistik .neu{background:var(--neu)}#statistik .zu{background:var(--zu)}#statistik .unklar{background:repeating-linear-gradient(135deg,#9aa0a6 0 2px,#fff 2px 5px)}
+.st-gross{display:flex;align-items:center;gap:16px;margin-block:16px}.st-gross strong{flex:none;font-size:56px;line-height:1;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.st-ganz{display:flex;gap:2px;height:28px}.st-ganz i{flex:1 1 0;min-width:4px;border-radius:4px;padding-inline:8px;font:600 14px/28px var(--schrift);color:var(--ink);white-space:nowrap}.st-ganz i.offen{color:#fff}.st-ganz i:empty{padding:0}
+.st-legende{display:flex;flex-wrap:wrap;gap:4px 16px;margin-block:10px;font-size:14px}.st-legende span{display:inline-flex;align-items:center;gap:6px}.st-farbe{width:12px;height:12px;border-radius:3px}
+.st-block{margin-top:36px}.st-block>h2+p{margin-top:6px}.st-block>.st-reihen+p{margin-top:12px}
+.st-reihen{margin-top:10px}.st-reihe{display:grid;grid-template-columns:minmax(0,132px) minmax(0,1fr) 66px;align-items:center;gap:10px;min-height:30px;font-size:14px;line-height:1.2}
+.st-spur{display:block}.st-balken{display:flex;gap:2px;height:16px}.st-balken i{flex:1 1 0;min-width:3px}.st-balken i:last-child,.st-balken.blau{border-radius:0 4px 4px 0}.st-balken.blau{background:var(--blau)}
+.st-wert{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st-tabelle table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.st-tabelle th,.st-tabelle td{padding:8px 4px;border-bottom:1px solid var(--linie);text-align:end}.st-tabelle th:first-child{text-align:start;font-weight:400}.st-tabelle thead th{font-weight:600}
+.st-tipp{position:absolute;margin:0;pointer-events:none;display:grid;gap:2px;padding:8px 12px;border-radius:8px;background:#fff;box-shadow:var(--schatten);font-size:14px;white-space:nowrap}.st-tippzeile{display:flex;align-items:center;gap:6px}.st-strich{width:12px;height:4px;border-radius:2px}
+.st-quelle{margin-top:36px;padding-top:16px;border-top:1px solid var(--linie);font-size:14px}.st-quelle p+p{margin-top:6px}
+@media(hover:hover){.st-reihe:hover .st-balken{filter:brightness(.93)}}
+@media(min-width:700px){.st-reihe{grid-template-columns:180px minmax(0,1fr) 70px}.st-gross strong{font-size:72px}}
