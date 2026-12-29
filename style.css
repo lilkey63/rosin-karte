@@ -79,3 +79,4 @@ html,body{overflow:hidden;overscroll-behavior:none}
  #routen-platz:has([aria-expanded=true]){right:12px;z-index:3}
  #routen-platz>*{max-height:calc(100dvh - var(--unten) - var(--blatt,92px) - 150px);overflow-y:auto}
 }
+.ort-kopf .auch{margin:2px 0;font-size:15px}

@@ -7,7 +7,7 @@ export const STATUS = {
   raetsel: {name: 'Erst raten',      farbe: '#1a73e8', hell: '#e8f0fe'},
 };
 // Ein Ort: {id,name,neuerName,status,geprueft,zuSeit,ort,region,adresse,plz,lat,lng,ungefaehr,kueche,
-//           staffel,folge,datum,url,test1,test2,testMax,testHinweis,zweitStatus}
+//           staffel,folge,datum,url,test1,test2,testMax,testHinweis,zweitStatus,auch?}  (auch: zweite Namen, z. B. aus der Sendung)
 export const daten = {stand: '', quelle: '', lizenz: '', orte: [], nachId: new Map()};
 export async function laden() {
   const r = await fetch('data/restaurants.json');
