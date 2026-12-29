@@ -19,3 +19,7 @@ Eigene Haken, Noten und Rätsel-Ergebnisse bleiben nur im Browser auf dem jeweil
 - Daten erneuern: `node werkzeug/daten-holen.mjs --frisch`
 - Zweitquelle neu vergleichen: `node werkzeug/zweitquelle-holen.mjs`, danach `daten-holen.mjs` noch einmal.
 - Die Webseite liegt im Ordner `docs/`. `HOCHLADEN.bat` stellt sie über den Zweig `gh-pages` online: <https://lilkey63.github.io/rosin-karte/>
+
+## iPhone-App
+
+In `ios/` liegt eine kleine App, die dieselbe Karte eingebaut hat und neue Fassungen von der Webseite holt. Ein Online-Mac baut sie (`.github/workflows/iphone-app.yml`), die nicht unterschriebene IPA liegt danach im Zweig `ergebnis`.

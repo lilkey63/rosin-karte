@@ -2,3 +2,7 @@ werkzeug/cache/
 node_modules/
 *.log
 handy-qr.png
+fertig/
+ios/*.xcodeproj/
+ios/Info.plist
+ios/build/

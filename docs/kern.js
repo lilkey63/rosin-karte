@@ -46,7 +46,9 @@ const hoerer = new Set();
 export const beiAenderung = fn => (hoerer.add(fn), () => hoerer.delete(fn));
 export function aendern(fn) {                // aendern(z => { z.merken[id] = true }) speichert und meldet
   fn(zustand);
-  try { localStorage.setItem(SCHLUESSEL, JSON.stringify(zustand)); } catch { aktionen.melde('Konnte nicht speichern. Ist der Speicher voll oder privater Modus an?'); }
+  const text = JSON.stringify(zustand);
+  self.ROSIN_APP?.sichere(text);             // nur in der iPhone-App: zweite Sicherung
+  try { localStorage.setItem(SCHLUESSEL, text); } catch { aktionen.melde('Konnte nicht speichern. Ist der Speicher voll oder privater Modus an?'); }
   for (const h of [...hoerer]) h();
 }
 

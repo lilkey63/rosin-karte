@@ -1,0 +1,72 @@
+# Baut die Rosin-Karte als iPhone-App auf einem Online-Mac, testet sie im Simulator und legt die IPA in den Zweig „ergebnis“
+name: iPhone-App bauen
+on:
+  push:
+    branches: [main]
+    paths: ['ios/**', '.github/workflows/iphone-app.yml']
+  workflow_dispatch:
+permissions:
+  contents: write # nur für den Zweig „ergebnis“
+concurrency:
+  group: iphone-app
+  cancel-in-progress: true
+jobs:
+  bau:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Projekt erzeugen
+        run: |
+          xcodebuild -version
+          HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
+          cd ios && xcodegen generate
+      - name: App bauen (ohne Unterschrift, die macht siboot)
+        run: |
+          cd ios
+          xcodebuild -project RosinKarte.xcodeproj -scheme RosinKarte -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > bau.log 2>&1 || { grep -E "error:|BUILD" bau.log | sort -u | head -60; exit 1; }
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/RosinKarte.app Payload/
+          ls Payload/RosinKarte.app Payload/RosinKarte.app/docs
+          zip -qry Rosin-Karte.ipa Payload
+      - name: Im Simulator testen
+        continue-on-error: true
+        timeout-minutes: 12
+        run: |
+          cd ios
+          xcodebuild -project RosinKarte.xcodeproj -scheme RosinKarte -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build build > sim.log 2>&1 || { grep -E "error:" sim.log | sort -u | head; exit 1; }
+          # Schein-Webseite mit einer „neueren“ Fassung für den Update-Test
+          cp -R ../docs neu && python3 -c "import json; p='neu/version.json'; d=json.load(open(p)); d['version']+=1; json.dump(d, open(p, 'w'))"
+          (cd neu && python3 -m http.server 8850 > /dev/null 2>&1 &)
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if 'iPhone' in x['name']][-1])")
+          APP=de.rosinkarte.app
+          xcrun simctl boot "$ID"
+          xcrun simctl bootstatus "$ID" -b
+          xcrun simctl install "$ID" build/Build/Products/Debug-iphonesimulator/RosinKarte.app
+          xcrun simctl privacy "$ID" grant location "$APP"
+          xcrun simctl location "$ID" set 51.51,7.46
+          for lauf in 1 2; do   # 1 = eingebaute Fassung, 2 = nach dem Update
+            xcrun simctl launch --stdout="$PWD/app$lauf.log" --stderr="$PWD/fehler$lauf.log" "$ID" "$APP" -probelauf YES -quelle http://localhost:8850/
+            sleep 9; xcrun simctl io "$ID" screenshot "foto$lauf-start.png"
+            sleep 36; xcrun simctl io "$ID" screenshot "foto$lauf-ende.png"
+            xcrun simctl spawn "$ID" launchctl list | grep -q rosinkarte && echo "RKTEST Lauf $lauf: App lebt noch" >> "app$lauf.log"
+            xcrun simctl terminate "$ID" "$APP" || true
+          done
+          grep -h RKTEST app?.log fehler?.log || true
+      - name: Ergebnis in den Zweig „ergebnis“ legen
+        if: always()
+        run: |
+          mkdir -p ergebnis
+          echo "${{ github.sha }} ${{ job.status }}" > ergebnis/status.txt
+          cd ios
+          cat bau.log sim.log 2>/dev/null | grep -E "error:|warning: |BUILD" | sort -u | head -150 > ../ergebnis/meldungen.txt || true
+          grep -h RKTEST app?.log fehler?.log > ../ergebnis/test.txt 2>/dev/null || true
+          for f in Rosin-Karte.ipa foto*.png; do if [ -f "$f" ]; then cp "$f" ../ergebnis/; fi; done
+          cd ../ergebnis
+          git init -q -b ergebnis
+          git add -A
+          git -c user.name=bau -c user.email=bau@users.noreply.github.com commit -qm "Ergebnis"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ergebnis
