@@ -12,7 +12,12 @@ concurrency:
   cancel-in-progress: true
 jobs:
   bau:
-    runs-on: macos-26
+    # Zwei Sorten gleichzeitig: Sind bei GitHub gerade keine neuen Macs frei, baut der andere
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-26, macos-26-intel]
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -60,7 +65,10 @@ jobs:
         if: always()
         run: |
           mkdir -p ergebnis
-          echo "${{ github.sha }} ${{ job.status }}" > ergebnis/status.txt
+          if [ "${{ job.status }}" != success ] && curl -s "https://raw.githubusercontent.com/${{ github.repository }}/ergebnis/status.txt?$RANDOM" | grep -q "${{ github.sha }} success"; then
+            echo "Der andere Mac hat schon eine gute App abgelegt"; exit 0
+          fi
+          echo "${{ github.sha }} ${{ job.status }} ${{ matrix.mac }}" > ergebnis/status.txt
           cd ios
           cat bau.log sim.log 2>/dev/null | grep -E "error:|warning: |BUILD" | sort -u | head -150 > ../ergebnis/meldungen.txt || true
           grep -h RKTEST app?.log fehler?.log > ../ergebnis/test.txt 2>/dev/null || true
