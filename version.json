@@ -1,28 +1,29 @@
 {
- "version": 2612291414,
+ "version": 2612291429,
  "bruecke": 1,
  "dateien": {
-  "app.js": "7f1b77a0c6c6577b7ebcd632e0d721a759e782453661fcfa84dc6ea0665e4ddf",
+  "app.js": "16b5df3cd1d558bd091ccbb14ce1aaff788bce949992274603a8edd3dfa0da89",
   "basis.css": "bfe51abf32a797459fcd69cf8cdd60b47737ae4a69022008506ddc4816e8ce16",
-  "data/restaurants.json": "5b2d8de443b353f10c9659021cc56c56423526105a45060fa5cbf9a73bbde3a3",
+  "data/restaurants.json": "bd15e8f8ad00a9698d21a1c8586657ab2d8213d37fe018873f58c163481d54e8",
   "icons/favicon-32.png": "89ad57e0aeb4869d10eaa4a1df1cbd0ad363653fcf1aebdd1dccfde428ee610b",
   "icons/symbol-180.png": "25a9dcf098b881e219a3502514dfaf991bd8d4eb5f907b9ebc2b3b9dd1f66195",
   "icons/symbol-192.png": "7b51624171f9fbb68c26e9b9987251d1e9e76404ea3536b1c0fd2b8862f8b204",
   "icons/symbol-512.png": "250e34a7bfca6a0d6cd33613410fbe2689e2a2d9e4940e67b392f92d083842c2",
   "icons/symbol-maskable-512.png": "d72b51b5c37022f389952aeb0e243f5e76037ccf8c56c89d66e3cbb4f6506b92",
   "icons/symbol.svg": "ad943b8583e33a54ebb23c6173a96fe981915bf04262f8a3493f7a736a3c31b8",
-  "index.html": "833666506cd8c371ff69fc7337ea7bbf5fb6e01bf5b6c139e351d6e7b3ae6009",
-  "karte.js": "5dec3c86671830c44274c6d3b16b1d4d220de74eb77803d662231080860af3a0",
-  "kern.js": "b9a9c5ae7657b225982859eee4ce27cc52a5ad140eb5878a609df96c916754c8",
+  "index.html": "497fd4fa0ff272cab219770779d874af80326c6ae2ae06c099fa86c92e74c858",
+  "karte.js": "b6294d28f2fe8360db0fa95ec0199b1bf1dab3d5e089acef804fa82de6ad33cf",
+  "kern.js": "19a7c14503948e81037280067ba9b8cb41b5fca47db3ec70aef91cd02d83e5ec",
   "lib/maplibre-LICENSE.txt": "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2",
   "lib/maplibre-gl.css": "ab1e70d59ec40465bae7e7030da2f3ccf28133fd502e62bd598eefbadfd7a732",
   "lib/maplibre-gl.js": "a9c9e2aa36d4d5b63b131f27c1272f1a28883eeecc0eddd1e0dbfae4033bc7c9",
+  "medien.js": "a6d2f9a457b4f83a1819d93bf0ad0e45c4aecd94eef0df94e6d67ce65d629b96",
   "meine.css": "219a26b477fbe1f9cffe432baafb2fb6ad9c81833aad83d333e657376f452fd4",
   "meine.js": "4b0ba64485c6c68e626280350f1f5f3f632b39614d911dbc7fb6a5ac83fed0be",
   "raetsel.css": "a00d016215ffa55d377f5bdb64dafa389cddaf78c9820ffa74a51818320e8bb5",
   "raetsel.js": "ac887d998d656f87b0ea581861109b1721577389b7d2d05de495aa21beb6abf0",
   "route.js": "152610ba6266f0c47ecfa0a91807eabbaf0ed66ee106cab2ff9dc5a1c793c8d0",
   "statistik.js": "3258968aef70390a1142eba32492114484fdee32c18e83676798864279b078ef",
-  "style.css": "064d9bff6ce13fa83d07b4b86b545eb01db1524cbc0392320884a40cd7047962"
+  "style.css": "fcca8c8ec89783e3523133ff4a99cb8333016fc3e18bbfc36de929ed5fdc6908"
  }
 }

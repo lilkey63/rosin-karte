@@ -1,4 +1,5 @@
-import {STATUS, daten, laden, zustand, beiAenderung, aendern, aktionen, el, datum, km, kmText, adresse, heutigerName, sichtbar, laeuft, mapsSuche, mapsRoute} from './kern.js';
+import * as medien from './medien.js';
+import {STATUS, daten, laden, zustand, beiAenderung, aendern, aktionen, el, datum, km, kmText, adresse, heutigerName, anzeigeName, gesucht, sichtbar, laeuft, mapsSuche, mapsRoute} from './kern.js';
 import * as K from './karte.js';
 import * as raetsel from './raetsel.js';
 import * as meine from './meine.js';
@@ -28,7 +29,8 @@ const st = {text: '', filter: new Set(), staffel: 0, ort: null, ich: null, ansic
 // ---- Filtern und Suchen ----
 const glatt = s => String(s ?? '').toLowerCase().replace(/ß/g, 'ss').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’'`´]/g, '');
 const ohnePunkte = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');   // damit auch „koln“ Köln findet
-let index = new Map();
+const namen = t => glatt(t) + ' ' + ohnePunkte(t);
+let index = new Map();        // je Lokal: [alles zum Lokal, seine Zweitnamen]
 const imRaetsel = () => zustand.modus !== 'offen';
 const FILTER = {
   open: ['Läuft noch', o => sichtbar(o) === 'open'], renamed: ['Neuer Betreiber', o => sichtbar(o) === 'renamed'], closed: ['Zu', o => sichtbar(o) === 'closed'],
@@ -36,11 +38,14 @@ const FILTER = {
   merken: ['Gemerkt', o => zustand.merken[o.id]], besucht: ['War ich schon', o => zustand.besucht[o.id]],
 };
 const filterListe = () => [...(imRaetsel() ? ['offen', 'richtig', 'falsch'] : ['open', 'renamed', 'closed']), 'merken', 'besucht'];
+const worte = () => glatt(st.text).split(/\s+/).filter(Boolean);
+// Unter welchem Zweitnamen wurde gesucht? Nur wenn der normale Name nicht schon passt
+gesucht.name = o => { const w = worte().filter(x => !index.get(o.id)?.[0].includes(x)); return w.length ? o.auch?.find(n => w.every(x => namen(n).includes(x))) : ''; };
 function treffer() {
-  const w = glatt(st.text).split(/\s+/).filter(Boolean), status = [...st.filter].filter(f => !['merken', 'besucht'].includes(f)), eigen = [...st.filter].filter(f => ['merken', 'besucht'].includes(f));
+  const w = worte(), status = [...st.filter].filter(f => !['merken', 'besucht'].includes(f)), eigen = [...st.filter].filter(f => ['merken', 'besucht'].includes(f));
   const l = daten.orte.filter(o => (!st.staffel || o.staffel === st.staffel) && (!status.length || status.some(f => FILTER[f][1](o))) && eigen.every(f => FILTER[f][1](o)) &&
     // Der heutige Name verrät den Status, im Rätsel also nicht mitsuchen
-    w.every(x => index.get(o.id).includes(x) || (sichtbar(o) !== 'raetsel' && glatt(o.neuerName).includes(x))));
+    w.every(x => index.get(o.id).some(t => t.includes(x)) || (sichtbar(o) !== 'raetsel' && glatt(o.neuerName).includes(x))));
   return st.ich ? l.sort((a, b) => km(st.ich, a) - km(st.ich, b)) : l;
 }
 const gefiltert = () => !!(st.text.trim() || st.filter.size || st.staffel);
@@ -70,25 +75,35 @@ function zeichneListe() {
   inhalt.replaceChildren(el('header', {class: 'blatt-kopf'}, el('h1', {}, titel), el('p', {class: 'leise'}, unter),
     !l.length && el('button', {class: 'knopf', onclick: allesZeigen}, 'Alles zeigen')),
     el('ul', {class: 'liste'}, l.map(o => el('li', {}, el('button', {class: 'zeile', onclick: () => oeffneOrt(o.id)},
-      el('span', {class: 'zeile-text'}, el('b', {}, o.name), el('span', {class: 'leise'}, [o.auch && `auch „${o.auch[0]}“`, o.ort, o.kueche].filter(Boolean).join(' · ')), marke(o)),
+      el('span', {class: 'zeile-text'}, el('b', {}, anzeigeName(o)), el('span', {class: 'leise'}, [o.auch && sichtbar(o) !== 'raetsel' && `auch „${o.auch[0]}“`, o.ort, o.kueche].filter(Boolean).join(' · ')), marke(o)),
       el('span', {class: 'zeile-rechts leise'}, st.ich ? kmText(km(st.ich, o)) : 'Staffel ' + o.staffel))))));
 }
 const fakt = (icon, ...t) => el('div', {class: 'fakt'}, el('span', {class: 'fakt-icon', html: svg(I[icon], 22)}), el('div', {}, ...t));
 const eins = n => n.toLocaleString('de-DE', {maximumFractionDigits: 1});   // 4,5 Sterne nicht runden
 const punkte = o => o.test1Max ? `erst ${eins(o.test1)} von ${o.test1Max}, dann ${eins(o.test2)} von ${o.testMax}` : [o.test1, o.test2].filter(x => x != null).map(eins).join(' → ') + ` von ${o.testMax} ${o.testMax === 5 ? 'Sternen' : 'Punkten'}`;
+// Tauscht den Inhalt aus, lässt aber Video und Straßenbild stehen, sonst würden sie neu laden
+function setze(platz, neu) {
+  const fest = new Map([...platz.children].filter(k => k.dataset.fest).map(k => [k.dataset.fest, k]));
+  neu = neu.map(k => fest.get(k.dataset.fest) || k);
+  for (const k of [...platz.children]) if (!neu.includes(k)) k.remove();
+  let stelle = platz.firstChild;
+  for (const k of neu) if (k === stelle) stelle = k.nextSibling; else platz.insertBefore(k, stelle);
+}
 function zeichneOrt() {
   const o = daten.nachId.get(st.ort), s = sichtbar(o), zu = s === 'raetsel', i = $('blatt-inhalt');
   const status = !zu && el('div', {class: 'status', style: {background: STATUS[s].hell}}, marke(o),
     el('p', {}, o.status === 'closed' ? (o.zuSeit ? `Zu seit ${o.zuSeit}.` : 'Hat zugemacht.') : o.status === 'renamed' ? (o.neuerName ? `Heißt heute „${o.neuerName}“ und hat einen neuen Betreiber.` : 'Läuft weiter, aber mit neuem Betreiber.') : o.status === 'open' ? 'Hat überlebt und läuft noch.' : 'Ob es noch läuft, ist nicht bekannt.', ` Geprüft am ${datum(o.geprueft)}.`),
     o.zweitStatus && el('p', {class: 'achtung'}, `Eine zweite Fan-Liste (Rosins Radar) sagt: ${STATUS[o.zweitStatus].name}. Schau vorher lieber nach.`));
-  i.replaceChildren(...[
-    el('header', {class: 'ort-kopf'}, el('div', {}, el('h1', {tabindex: '-1'}, o.name), o.auch && el('p', {class: 'auch'}, `Auch bekannt als ${o.auch.map(n => `„${n}“`).join(', ')}`), el('p', {class: 'leise'}, [o.kueche, o.ort, st.ich && kmText(km(st.ich, o)) + ' entfernt'].filter(Boolean).join(' · '))),
+  setze(i, [
+    el('header', {class: 'ort-kopf'}, el('div', {}, el('h1', {tabindex: '-1'}, anzeigeName(o)), !zu && o.auch && el('p', {class: 'auch'}, `Auch bekannt als ${o.auch.map(n => `„${n}“`).join(', ')}`), el('p', {class: 'leise'}, [o.kueche, o.ort, st.ich && kmText(km(st.ich, o)) + ' entfernt'].filter(Boolean).join(' · '))),
       el('button', {class: 'rundknopf flach', 'aria-label': 'Schließen', html: svg(I.kreuz), onclick: schliesseOrt})),
     zu ? el('div', {class: 'tipp-platz'}, raetsel.tippKarte(o, {fertig: () => { if (st.ort === o.id) zeichneOrt(); }})) : status,
+    medien.folge(o, zu),
     !zu && el('div', {class: 'aktionen'},
       laeuft(o) && el('a', {class: 'knopf voll', href: mapsRoute(o), target: '_blank', rel: 'noopener'}, el('span', {html: svg(I.weg, 20)}), 'Route'),
       laeuft(o) && routeKnopf(o),
       el('a', {class: 'knopf rand', href: mapsSuche(o), target: '_blank', rel: 'noopener'}, laeuft(o) ? 'Öffnungszeiten bei Google' : 'Bei Google Maps ansehen')),
+    zu ? !o.ungefaehr && el('p', {class: 'haus-zu leise'}, 'Das Bild vom Haus kommt nach dem Raten, sonst wäre es zu leicht.') : medien.haus(o),
     el('div', {class: 'besuch-platz'}, meine.besuchKarte(o)),
     el('div', {class: 'fakten'},
       fakt('pin', el('p', {}, adresse(o) || o.ort), o.ungefaehr && el('p', {class: 'leise'}, 'Der Pin zeigt nur ungefähr, wo es war.')),
@@ -172,7 +187,7 @@ const umbau = () => { setzeStufe(stufe); K.passeAn(); }; addEventListener('resiz
 
 try {
   await laden();
-  index = new Map(daten.orte.map(o => { const t = [o.name, ...(o.auch || []), o.ort, o.region, o.plz, o.kueche, o.adresse, 'staffel ' + o.staffel].join(' '); return [o.id, glatt(t) + ' ' + ohnePunkte(t)]; }));
+  index = new Map(daten.orte.map(o => { return [o.id, [namen([o.name, o.ort, o.region, o.plz, o.kueche, o.adresse, 'staffel ' + o.staffel].join(' ')), namen((o.auch || []).join(' '))]]; }));
   for (const [k, m] of Object.entries(module)) m.starte($(k));
   $('routen-platz').append(routeLeiste());
   $('routen-platz').addEventListener('click', () => { if (!breit.matches && $('routen-platz').querySelector('[aria-expanded=true]')) setzeStufe('klein'); });   // Platz für die Stopps
