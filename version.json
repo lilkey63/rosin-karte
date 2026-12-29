@@ -1,0 +1,28 @@
+{
+ "version": 2612291358,
+ "bruecke": 1,
+ "dateien": {
+  "app.js": "2937f9ab24bf85fe92972de59c10dc3eabb19951957143e7def819de08f247be",
+  "basis.css": "bfe51abf32a797459fcd69cf8cdd60b47737ae4a69022008506ddc4816e8ce16",
+  "data/restaurants.json": "34708751dd18d00eaaeabc39456ebe01be1debdf881f7beff9c010d8abbcf3e7",
+  "icons/favicon-32.png": "89ad57e0aeb4869d10eaa4a1df1cbd0ad363653fcf1aebdd1dccfde428ee610b",
+  "icons/symbol-180.png": "25a9dcf098b881e219a3502514dfaf991bd8d4eb5f907b9ebc2b3b9dd1f66195",
+  "icons/symbol-192.png": "7b51624171f9fbb68c26e9b9987251d1e9e76404ea3536b1c0fd2b8862f8b204",
+  "icons/symbol-512.png": "250e34a7bfca6a0d6cd33613410fbe2689e2a2d9e4940e67b392f92d083842c2",
+  "icons/symbol-maskable-512.png": "d72b51b5c37022f389952aeb0e243f5e76037ccf8c56c89d66e3cbb4f6506b92",
+  "icons/symbol.svg": "ad943b8583e33a54ebb23c6173a96fe981915bf04262f8a3493f7a736a3c31b8",
+  "index.html": "833666506cd8c371ff69fc7337ea7bbf5fb6e01bf5b6c139e351d6e7b3ae6009",
+  "karte.js": "5dec3c86671830c44274c6d3b16b1d4d220de74eb77803d662231080860af3a0",
+  "kern.js": "d95044f290d39d2f95aa03a09d8b1347db4127624ba7ab67b0f8c228f48dc0ae",
+  "lib/maplibre-LICENSE.txt": "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2",
+  "lib/maplibre-gl.css": "ab1e70d59ec40465bae7e7030da2f3ccf28133fd502e62bd598eefbadfd7a732",
+  "lib/maplibre-gl.js": "a9c9e2aa36d4d5b63b131f27c1272f1a28883eeecc0eddd1e0dbfae4033bc7c9",
+  "meine.css": "219a26b477fbe1f9cffe432baafb2fb6ad9c81833aad83d333e657376f452fd4",
+  "meine.js": "4b0ba64485c6c68e626280350f1f5f3f632b39614d911dbc7fb6a5ac83fed0be",
+  "raetsel.css": "a00d016215ffa55d377f5bdb64dafa389cddaf78c9820ffa74a51818320e8bb5",
+  "raetsel.js": "ac887d998d656f87b0ea581861109b1721577389b7d2d05de495aa21beb6abf0",
+  "route.js": "152610ba6266f0c47ecfa0a91807eabbaf0ed66ee106cab2ff9dc5a1c793c8d0",
+  "statistik.js": "3258968aef70390a1142eba32492114484fdee32c18e83676798864279b078ef",
+  "style.css": "da474e79a918db16d50d1d0162be38eaf978f4e04d8844791d31ef09eb7cd3ed"
+ }
+}

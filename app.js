@@ -180,6 +180,7 @@ try {
   let modus = zustand.modus;
   beiAenderung(() => { zeichneChips(); K.zeichne(treffer()); K.waehle(st.ort); K.zeichneRoute(); if (modus !== zustand.modus) { modus = zustand.modus; if (st.ort) zeichneOrt(); } if (!st.ort) zeichneListe(); });
   if (zustand.modus === null) ersterStart();
+  self.ROSIN_APP?.bereit();                  // iPhone-App: diese Fassung startet sauber
   let hinweis = null;
   const zeigeHinweis = () => { hinweis ??= $('ansicht-karte').insertBefore(el('div', {class: 'kartenfehler'}, el('p', {}, 'Die Karte lädt gerade nicht. Prüf dein Internet. Liste und Rätsel gehen trotzdem.'), el('button', {class: 'knopf rand', onclick: () => location.reload()}, 'Nochmal laden')), $('oben')); };
   let warten = 0; const wache = setInterval(() => { if (document.visibilityState === 'visible' && ++warten >= 20) { clearInterval(wache); zeigeHinweis(); } }, 1000);

@@ -19,6 +19,7 @@ const mische = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const
 // ---- Ton: wird schon beim Antippen eingeplant, sonst bleibt das iPhone stumm ----
 let ctx;
 function ton(richtig, nach) {
+  if (self.ROSIN_APP) setTimeout(() => ROSIN_APP.haptik(richtig ? 'richtig' : 'falsch'), nach * 1000);   // Vibration nur in der iPhone-App
   if (!zustand.ton) return;
   try {
     ctx ||= new (window.AudioContext || window.webkitAudioContext)();
