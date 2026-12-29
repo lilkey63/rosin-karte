@@ -24,8 +24,12 @@ jobs:
       - name: Projekt erzeugen
         run: |
           xcodebuild -version
-          HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
-          cd ios && xcodegen generate
+          # fertiges Programm statt Homebrew: auf Intel-Macs baut Homebrew es sonst minutenlang selbst
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/xg.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/xg.zip" | shasum -a 256 -c
+          unzip -q "$RUNNER_TEMP/xg.zip" -d "$RUNNER_TEMP/xg"
+          XG=$(find "$RUNNER_TEMP/xg" -type f -name xcodegen -path '*bin*' | head -1)
+          chmod +x "$XG" && cd ios && "$XG" generate
       - name: App bauen (ohne Unterschrift, die macht siboot)
         run: |
           cd ios

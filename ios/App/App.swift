@@ -132,6 +132,11 @@ final class KartenBild: UIViewController, WKNavigationDelegate, WKUIDelegate, WK
     func webView(_ webView: WKWebView, decidePolicyFor aktion: WKNavigationAction, decisionHandler: @escaping @MainActor (WKNavigationActionPolicy) -> Void) {
         let url = aktion.request.url
         if url?.scheme == "rosin" { return decisionHandler(.allow) }
+        // Eingebettetes Straßenbild und Video dürfen in ihrem Rahmen laden, aber nie die ganze App ersetzen
+        if let rahmen = aktion.targetFrame, !rahmen.isMainFrame {
+            let erlaubt = ["www.google.com", "maps.google.com", "www.youtube-nocookie.com", "www.youtube.com"]
+            return decisionHandler(url?.scheme == "about" || (url?.scheme == "https" && erlaubt.contains(url?.host ?? "")) ? .allow : .cancel)
+        }
         if aktion.navigationType == .linkActivated, aktion.targetFrame != nil { oeffne(url) }
         decisionHandler(aktion.targetFrame == nil ? .allow : .cancel)   // target=_blank geht weiter an createWebViewWith
     }
