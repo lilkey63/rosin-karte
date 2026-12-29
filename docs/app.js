@@ -180,6 +180,9 @@ try {
   let modus = zustand.modus;
   beiAenderung(() => { zeichneChips(); K.zeichne(treffer()); K.waehle(st.ort); K.zeichneRoute(); if (modus !== zustand.modus) { modus = zustand.modus; if (st.ort) zeichneOrt(); } if (!st.ort) zeichneListe(); });
   if (zustand.modus === null) ersterStart();
-  K.starteKarte($('karte'), {beiOrt: oeffneOrt, beiLeer: () => { if (st.ort) schliesseOrt(); else setzeStufe('klein'); }}).catch(e => { console.error(e); $('karte').append(el('p', {class: 'kartenfehler'}, 'Die Karte lädt gerade nicht. Prüf dein Internet. Liste und Rätsel gehen trotzdem.')); });
+  let hinweis = null;
+  const zeigeHinweis = () => { hinweis ??= $('ansicht-karte').insertBefore(el('div', {class: 'kartenfehler'}, el('p', {}, 'Die Karte lädt gerade nicht. Prüf dein Internet. Liste und Rätsel gehen trotzdem.'), el('button', {class: 'knopf rand', onclick: () => location.reload()}, 'Nochmal laden')), $('oben')); };
+  let warten = 0; const wache = setInterval(() => { if (document.visibilityState === 'visible' && ++warten >= 20) { clearInterval(wache); zeigeHinweis(); } }, 1000);
+  K.starteKarte($('karte'), {beiOrt: oeffneOrt, beiLeer: () => { if (st.ort) schliesseOrt(); else setzeStufe('klein'); }}).then(() => { clearInterval(wache); hinweis?.remove(); }, e => { clearInterval(wache); console.error(e); zeigeHinweis(); });
 } catch (e) { console.error(e); $('blatt-inhalt').replaceChildren(el('header', {class: 'blatt-kopf'}, el('h1', {}, 'Die Daten laden nicht'), el('p', {class: 'leise'}, 'Prüf dein Internet und lade die Seite neu.'))); setzeStufe('halb'); }
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || new URLSearchParams(location.search).has('sw'))) navigator.serviceWorker.register('sw.js').catch(console.error);

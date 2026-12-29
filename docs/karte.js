@@ -55,12 +55,13 @@ function pinBild(farbe, zeichen, gross) {
 }
 
 export async function starteKarte(ziel, {beiOrt, beiLeer}) {
-  const stil = umfaerben(await (await fetch(STIL)).json());
+  const antwort = await fetch(STIL); if (!antwort.ok) throw new Error('Kartenstil: ' + antwort.status);
+  const stil = umfaerben(await antwort.json());
   karte = new maplibregl.Map({container: ziel, style: stil, bounds: LAND, fitBoundsOptions: {padding: rand()}, minZoom: 3, maxZoom: 18.5, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, locale: {'Map.Title': 'Karte', 'NavigationControl.ZoomIn': 'Näher', 'NavigationControl.ZoomOut': 'Weiter weg', 'AttributionControl.ToggleAttribution': 'Quellen anzeigen'}});
   karte.touchZoomRotate.disableRotation();
   karte.addControl(new maplibregl.AttributionControl({compact: true, customAttribution: '<a href="https://rosin.mutebefehl.de" target="_blank" rel="noopener">Daten: Rosin Archiv</a>'}), 'bottom-left');
   karte.addControl(new maplibregl.NavigationControl({showCompass: false}), 'bottom-right');
-  await new Promise((ok, nein) => { karte.once('load', ok); setTimeout(() => nein(new Error('Karte lädt nicht')), 25000); });
+  await new Promise(ok => karte.once('load', ok));   // kein Abbruch: im Hintergrund lädt die Karte erst weiter, wenn man zurückkommt
   for (const [k, s] of Object.entries(STATUS)) for (const g of [0, 1]) karte.addImage(`pin-${k}${g ? '-gross' : ''}`, pinBild(s.pin || s.farbe, k === 'raetsel' || k === 'unknown' ? '?' : k === 'closed' ? 'x' : 'e', g), {pixelRatio: 3});
   const leer = {type: 'FeatureCollection', features: []};
   karte.addSource('route', {type: 'geojson', data: leer});
