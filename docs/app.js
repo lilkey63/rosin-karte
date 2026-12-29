@@ -70,7 +70,7 @@ function zeichneListe() {
   inhalt.replaceChildren(el('header', {class: 'blatt-kopf'}, el('h1', {}, titel), el('p', {class: 'leise'}, unter),
     !l.length && el('button', {class: 'knopf', onclick: allesZeigen}, 'Alles zeigen')),
     el('ul', {class: 'liste'}, l.map(o => el('li', {}, el('button', {class: 'zeile', onclick: () => oeffneOrt(o.id)},
-      el('span', {class: 'zeile-text'}, el('b', {}, o.name), el('span', {class: 'leise'}, [o.ort, o.kueche].filter(Boolean).join(' · ')), marke(o)),
+      el('span', {class: 'zeile-text'}, el('b', {}, o.name), el('span', {class: 'leise'}, [o.auch && `auch „${o.auch[0]}“`, o.ort, o.kueche].filter(Boolean).join(' · ')), marke(o)),
       el('span', {class: 'zeile-rechts leise'}, st.ich ? kmText(km(st.ich, o)) : 'Staffel ' + o.staffel))))));
 }
 const fakt = (icon, ...t) => el('div', {class: 'fakt'}, el('span', {class: 'fakt-icon', html: svg(I[icon], 22)}), el('div', {}, ...t));
@@ -82,7 +82,7 @@ function zeichneOrt() {
     el('p', {}, o.status === 'closed' ? (o.zuSeit ? `Zu seit ${o.zuSeit}.` : 'Hat zugemacht.') : o.status === 'renamed' ? (o.neuerName ? `Heißt heute „${o.neuerName}“ und hat einen neuen Betreiber.` : 'Läuft weiter, aber mit neuem Betreiber.') : o.status === 'open' ? 'Hat überlebt und läuft noch.' : 'Ob es noch läuft, ist nicht bekannt.', ` Geprüft am ${datum(o.geprueft)}.`),
     o.zweitStatus && el('p', {class: 'achtung'}, `Eine zweite Fan-Liste (Rosins Radar) sagt: ${STATUS[o.zweitStatus].name}. Schau vorher lieber nach.`));
   i.replaceChildren(...[
-    el('header', {class: 'ort-kopf'}, el('div', {}, el('h1', {tabindex: '-1'}, o.name), el('p', {class: 'leise'}, [o.kueche, o.ort, st.ich && kmText(km(st.ich, o)) + ' entfernt'].filter(Boolean).join(' · '))),
+    el('header', {class: 'ort-kopf'}, el('div', {}, el('h1', {tabindex: '-1'}, o.name), o.auch && el('p', {class: 'auch'}, `Auch bekannt als ${o.auch.map(n => `„${n}“`).join(', ')}`), el('p', {class: 'leise'}, [o.kueche, o.ort, st.ich && kmText(km(st.ich, o)) + ' entfernt'].filter(Boolean).join(' · '))),
       el('button', {class: 'rundknopf flach', 'aria-label': 'Schließen', html: svg(I.kreuz), onclick: schliesseOrt})),
     zu ? el('div', {class: 'tipp-platz'}, raetsel.tippKarte(o, {fertig: () => { if (st.ort === o.id) zeichneOrt(); }})) : status,
     !zu && el('div', {class: 'aktionen'},
@@ -172,7 +172,7 @@ const umbau = () => { setzeStufe(stufe); K.passeAn(); }; addEventListener('resiz
 
 try {
   await laden();
-  index = new Map(daten.orte.map(o => { const t = [o.name, o.ort, o.region, o.plz, o.kueche, o.adresse, 'staffel ' + o.staffel].join(' '); return [o.id, glatt(t) + ' ' + ohnePunkte(t)]; }));
+  index = new Map(daten.orte.map(o => { const t = [o.name, ...(o.auch || []), o.ort, o.region, o.plz, o.kueche, o.adresse, 'staffel ' + o.staffel].join(' '); return [o.id, glatt(t) + ' ' + ohnePunkte(t)]; }));
   for (const [k, m] of Object.entries(module)) m.starte($(k));
   $('routen-platz').append(routeLeiste());
   $('routen-platz').addEventListener('click', () => { if (!breit.matches && $('routen-platz').querySelector('[aria-expanded=true]')) setzeStufe('klein'); });   // Platz für die Stopps

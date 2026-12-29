@@ -15,6 +15,7 @@ const fehler = t => { throw new Error('Prüfung: ' + t); };
 const roh = JSON.parse(await hole(QUELLE + '/restaurants.json'));
 if (!/CC BY 4\.0/.test(roh.lizenz)) fehler('Lizenz hat sich geändert: ' + roh.lizenz);
 const zweit = fs.existsSync(path.join(hier, 'zweitquelle.json')) ? JSON.parse(fs.readFileSync(path.join(hier, 'zweitquelle.json'), 'utf8')).abweichungen : {};
+const weitere = JSON.parse(fs.readFileSync(path.join(hier, 'weitere-namen.json'), 'utf8'));   // zweite Namen, z. B. „Beef Factory“
 
 // Punkte vom Testessen: "22/50 → 42/50", "3/5 Sterne → 4,5/5 Sterne", "32/50 (abgebrochen)", "33/50"
 const EINS = String.raw`(\d+(?:,\d)?)\/(\d+)(?: Sterne)?`;
@@ -55,8 +56,10 @@ for (const r of roh.restaurants) {
     staffel: r.staffel, folge: r.folge, datum: r.ausgestrahlt, url: r.url,
     ...punkte(id, text(fs.readFileSync(datei, 'utf8'))),
     zweitStatus: z && z !== r.status ? z : null,
+    ...(weitere[id] && {auch: weitere[id]}),
   });
 }
+for (const id of Object.keys(weitere)) if (id !== '_hinweis' && !ids.has(id)) fehler('weitere-namen.json kennt ein fremdes Lokal: ' + id);
 if (aus.length < 172) fehler('zu wenige Einträge: ' + aus.length);
 fs.writeFileSync(ziel, `{"stand":${JSON.stringify(roh.stand)},"quelle":"${QUELLE}","lizenz":${JSON.stringify(roh.lizenz)},"restaurants":[\n${aus.map(o => JSON.stringify(o)).join(',\n')}\n]}\n`);
 const zaehle = f => aus.reduce((c, o) => (c[f(o)] = (c[f(o)] || 0) + 1, c), {});
