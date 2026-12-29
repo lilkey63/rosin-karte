@@ -1,0 +1,80 @@
+/* Karte, Suche, Info-Blatt, Leiste */
+html,body{overflow:hidden;overscroll-behavior:none}
+#app{position:fixed;inset:0;overflow:hidden}
+#ansicht-karte{position:absolute;inset:0 0 var(--unten)}
+#karte{position:absolute;inset:0;background:#f7f7f5;font:inherit}
+.kartenfehler{position:absolute;inset:auto 16px calc(50% + 20px);text-align:center;color:var(--leise)}
+#oben{position:absolute;inset:0 0 auto;padding-top:calc(10px + env(safe-area-inset-top));z-index:3;pointer-events:none}
+#suche{pointer-events:auto;display:flex;align-items:center;height:50px;margin-inline:12px;background:#fff;border-radius:25px;box-shadow:var(--schatten)}
+#suche:focus-within{box-shadow:var(--schatten),inset 0 0 0 2px var(--blau)}
+.lupe{padding-inline:16px 10px;color:var(--leise)}
+#suchfeld{flex:1;height:100%;border:0;background:none;outline:0;font-size:16px;-webkit-appearance:none;appearance:none}
+#suchfeld::placeholder{color:var(--leise);opacity:1}#suchfeld::-webkit-search-cancel-button{display:none}
+#suche-leeren{width:48px;height:48px;display:grid;place-items:center;color:var(--leise)}
+#chips{pointer-events:auto;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 12px 10px}
+#chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 15px;border:0;border-radius:20px;background:#fff;box-shadow:0 1px 3px rgba(60,64,67,.35);font-size:14px;font-weight:500;white-space:nowrap}
+.chip[aria-pressed=true],select.chip.an{background:#d2e3fc;color:#174ea6;font-weight:600}
+.chip.schalter[aria-pressed=true]{background:var(--blau);color:#fff}
+.f-open::before,.f-renamed::before,.f-closed::before,.f-richtig::before,.f-falsch::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gruen)}
+.f-renamed::before{background:#f29900}.f-closed::before,.f-falsch::before{background:var(--rot)}
+.rundknopf{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:var(--schatten);color:var(--leise)}
+.rundknopf.flach{background:var(--flaeche);box-shadow:none;width:44px;height:44px;flex:none}
+#standort.an{color:var(--blau)}#standort.sucht svg{animation:puls 1s ease-in-out infinite alternate}@keyframes puls{to{opacity:.3}}
+#knoepfe{position:absolute;right:12px;bottom:calc(var(--blatt,92px) + 14px);z-index:2;transition:bottom .25s}
+#karte .maplibregl-ctrl-bottom-left,#karte .maplibregl-ctrl-bottom-right{bottom:calc(var(--blatt,92px) + 2px);transition:bottom .25s}
+#karte .maplibregl-ctrl-bottom-right{display:none}
+#karte .maplibregl-ctrl-attrib{font-size:12px;max-width:calc(100vw - 96px)}
+.tipp-platz,.besuch-platz{padding:0 18px 14px}
+.ich{width:20px;height:20px;border-radius:50%;background:var(--blau);border:3px solid #fff;box-shadow:0 0 0 9px rgba(26,115,232,.18),0 1px 4px rgba(0,0,0,.4)}
+#routen-platz{position:absolute;left:12px;right:72px;bottom:calc(var(--blatt,92px) + 14px);z-index:2;transition:bottom .25s;pointer-events:none}
+#routen-platz>*{pointer-events:auto}
+/* Blatt */
+#blatt{position:absolute;inset:auto 0 0;height:92px;display:flex;flex-direction:column;background:#fff;border-radius:var(--rund) var(--rund) 0 0;box-shadow:0 -1px 3px rgba(60,64,67,.3),0 -4px 12px rgba(60,64,67,.12);z-index:4;transition:height .28s cubic-bezier(.2,.8,.2,1)}
+#blatt.zieht{transition:none}
+#griff{flex:none;height:22px;touch-action:none}
+#griff-knopf{display:block;width:100%;height:100%;position:relative}
+#griff-knopf::before{content:"";position:absolute;left:50%;top:9px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:#bdc1c6}
+#griff-knopf::after{content:"";position:absolute;inset:-8px 30% -14px}
+#blatt-inhalt{flex:1;overflow-y:auto;overscroll-behavior:contain;outline:0}
+.blatt-kopf,.ort-kopf{padding:4px 18px 12px;touch-action:none}
+.blatt-kopf h1{font-size:19px}.blatt-kopf .knopf{margin-top:12px}
+.ort-kopf{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}.ort-kopf h1{font-size:23px;outline:0;overflow-wrap:break-word}
+.liste{list-style:none;margin:0;padding:0 0 16px}
+.zeile{display:flex;gap:12px;width:100%;padding:12px 18px;text-align:start;border-top:1px solid #eceff1;align-items:flex-start}
+.zeile:hover{background:#f8f9fa}.zeile:focus-visible{outline-offset:-3px}
+.zeile-text{flex:1;display:flex;flex-direction:column;line-height:1.4}.zeile-text b{font-weight:600}.zeile .leise{font-size:14.5px}.zeile-rechts{flex:none;padding-top:1px}
+.status{margin:0 18px 14px;padding:12px 14px;border-radius:12px;font-size:15px}.status .marke{font-size:16px;margin-bottom:2px}.status .achtung{margin-top:6px;font-weight:600}
+.aktionen{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 14px}
+.fakten{border-top:1px solid #eceff1;padding:8px 18px 28px}
+.fakt{display:flex;gap:16px;padding:10px 0;align-items:flex-start}.fakt-icon{color:var(--blau);padding-top:1px}.fakt .leise{font-size:14.5px}
+/* Leiste */
+#leiste{position:absolute;inset:auto 0 0;height:var(--unten);padding-bottom:env(safe-area-inset-bottom);display:flex;background:#fff;border-top:1px solid #e3e5e8;z-index:6}
+#leiste button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:13px;color:var(--leise)}
+#leiste [aria-current]{color:#174ea6;font-weight:600}.leiste-icon{padding:2px 16px;border-radius:14px}#leiste [aria-current] .leiste-icon{background:#d2e3fc}
+.seite{z-index:5}
+#meldung{position:absolute;left:50%;bottom:calc(var(--unten) + 14px);transform:translate(-50%,24px);width:max-content;max-width:min(92vw,460px);padding:12px 18px;border-radius:10px;background:#303134;color:#fff;font-size:15px;opacity:0;visibility:hidden;transition:.2s;z-index:9;text-align:center}
+#meldung.da{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#start{width:min(360px,calc(100vw - 32px));border:0;border-radius:24px;padding:26px 24px 20px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+#start::backdrop{background:rgba(32,33,36,.45)}
+#start .knopf{width:100%;margin-top:12px}#start p{margin-top:8px}#start .klein{font-size:14px;margin-top:14px;text-align:center}
+/* PC: Leiste links, Blatt als Seitenfenster wie bei Google Maps */
+@media(min-width:900px){
+ :root{--unten:0px}
+ #app{padding-left:84px}#ansicht-karte,.seite{left:84px}
+ #leiste{inset:0 auto 0 0;width:84px;height:auto;flex-direction:column;border:0;border-right:1px solid #e3e5e8;padding-top:14px;gap:6px}
+ #leiste button{flex:none;height:64px}
+ #blatt{inset:0 auto 0 0;width:400px;height:auto;border-radius:0;padding-top:76px;box-shadow:0 0 6px rgba(60,64,67,.35);transition:none}
+ #griff{display:none}#blatt-inhalt{padding-top:8px}
+ #oben{z-index:5;right:0;display:flex;align-items:flex-start;padding-top:14px}#suche{width:376px;flex:none}#chips{padding:5px 12px 10px 8px;margin-left:8px;flex-wrap:wrap}
+ #knoepfe{right:14px;bottom:112px}#karte .maplibregl-ctrl-bottom-right{display:block;bottom:12px;right:4px}
+ #karte .maplibregl-ctrl-bottom-left{left:400px;bottom:0}
+ #routen-platz{left:420px;right:auto;width:380px;bottom:44px}
+ .blatt-kopf,.ort-kopf{touch-action:auto}.seite{padding-top:36px}
+}
+/* Aufgeklappte Route bekommt auf dem Handy die ganze Breite */
+#routen-platz{hyphens:auto}
+@media(max-width:899px){
+ #routen-platz:has([aria-expanded=true]){right:12px;z-index:3}
+ #routen-platz>*{max-height:calc(100dvh - var(--unten) - var(--blatt,92px) - 150px);overflow-y:auto}
+}

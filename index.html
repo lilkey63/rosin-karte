@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self';style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;connect-src 'self' https://tiles.openfreemap.org;worker-src 'self' blob:;child-src blob:;object-src 'none';base-uri 'none';form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Rosin-Karte: alle Lokale aus Rosins Restaurants</title>
+<meta name="description" content="Inoffizielle Fan-Karte mit allen Lokalen aus Rosins Restaurants. Rate, welche überlebt haben, und finde die, die noch offen sind.">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rosin-Karte">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/symbol-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="basis.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="raetsel.css">
+<link rel="stylesheet" href="meine.css">
+</head>
+<body>
+<div id="app">
+  <main id="ansicht-karte">
+    <div id="karte" role="application" aria-label="Karte mit den Lokalen"></div>
+    <div id="oben">
+      <div id="suche" role="search">
+        <span class="lupe" aria-hidden="true"></span>
+        <input id="suchfeld" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Lokal, Ort oder Küche suchen" aria-label="Lokal, Ort oder Küche suchen">
+        <button id="suche-leeren" aria-label="Suche leeren" hidden></button>
+      </div>
+      <div id="chips" role="group" aria-label="Filter"></div>
+    </div>
+    <div id="knoepfe"><button id="standort" class="rundknopf" aria-label="In meiner Nähe"></button></div>
+    <div id="routen-platz"></div>
+    <section id="blatt" aria-label="Lokale">
+      <div id="griff"><button id="griff-knopf" aria-label="Liste größer oder kleiner"></button></div>
+      <div id="blatt-inhalt" tabindex="-1"></div>
+    </section>
+  </main>
+  <section class="seite" id="raetsel" aria-label="Rätsel" hidden></section>
+  <section class="seite" id="meine" aria-label="Meine Liste" hidden></section>
+  <section class="seite" id="statistik" aria-label="Statistik" hidden></section>
+  <nav id="leiste" aria-label="Bereiche"></nav>
+  <div id="meldung" role="status" aria-live="polite"></div>
+</div>
+<dialog id="start" aria-labelledby="start-titel"></dialog>
+<noscript>Die Karte braucht JavaScript.</noscript>
+<script src="lib/maplibre-gl.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+/* Gemeinsame Grundlage im Google-Maps-Stil: helle Karte, weiße Flächen, ein Blau. Nur hell. */
+:root{color-scheme:light;
+ --bg:#fff;--flaeche:#f1f3f4;--ink:#202124;--leise:#5f6368;--linie:#dadce0;--blau:#1a73e8;--blauhell:#e8f0fe;
+ --gruen:#188038;--gruenhell:#e6f4ea;--orange:#c26401;--orangehell:#fef0e1;--rot:#d93025;--rothell:#fce8e6;
+ --schatten:0 1px 2px rgba(60,64,67,.3),0 2px 6px 2px rgba(60,64,67,.15);--rund:16px;
+ --unten:calc(60px + env(safe-area-inset-bottom));  /* Höhe der Leiste unten */
+ --schrift:Roboto,"Google Sans Text",-apple-system,"SF Pro Text","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--schrift);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{line-height:1.2;margin:0;font-weight:600;text-wrap:balance}h1{font-size:26px}h2{font-size:20px}h3{font-size:17px}
+p{margin:0}a{color:var(--blau)}button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--blau);outline-offset:2px}
+svg{display:block}
+/* Knöpfe */
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:22px;background:var(--blauhell);color:#174ea6;font-weight:600;font-size:15px;text-decoration:none;text-align:center}
+.knopf.voll{background:var(--blau);color:#fff}
+.knopf.rand{background:#fff;box-shadow:inset 0 0 0 1px var(--linie);color:var(--blau)}
+.knopf:disabled{opacity:.45;cursor:default}
+/* Status-Marke */
+.marke{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap}
+.marke::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+/* Seiten (Rätsel, Meine Liste, Statistik) liegen über der Karte */
+.seite{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);padding:calc(20px + env(safe-area-inset-top)) 16px calc(var(--unten) + 24px)}
+.seite>*{max-width:720px;margin-inline:auto}
+.leise{color:var(--leise)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
