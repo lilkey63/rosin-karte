@@ -1,3 +1,4 @@
 werkzeug/cache/
 node_modules/
 *.log
+handy-qr.png

@@ -18,4 +18,4 @@ Eigene Haken, Noten und Rätsel-Ergebnisse bleiben nur im Browser auf dem jeweil
 - Am PC testen: `START.bat` oder `node server.mjs`, dann <http://localhost:8840>.
 - Daten erneuern: `node werkzeug/daten-holen.mjs --frisch`
 - Zweitquelle neu vergleichen: `node werkzeug/zweitquelle-holen.mjs`, danach `daten-holen.mjs` noch einmal.
-- Die Webseite liegt im Ordner `docs/`.
+- Die Webseite liegt im Ordner `docs/`. `HOCHLADEN.bat` stellt sie über den Zweig `gh-pages` online: <https://lilkey63.github.io/rosin-karte/>
